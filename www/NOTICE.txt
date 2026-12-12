@@ -1,0 +1,17 @@
+The Reading Room
+Copyright (c) 2026 Black Rabbit. All rights reserved.
+
+The Reading Room application, including its source code, user interface design,
+cover artwork, logos and the "Black Rabbit" mark, is the property of Black Rabbit.
+No part of it may be copied, modified, distributed or sold without written permission.
+
+The texts of the built-in books are in the public domain. They were prepared from
+public-domain editions; no copyright is claimed in the texts themselves.
+
+Third-party components:
+- WordNet 3.1, Copyright 2011 Princeton University. Used under the WordNet License.
+  "WordNet 3.1 Copyright 2011 by Princeton University. All rights reserved."
+- PDF.js, Copyright Mozilla Foundation. Apache License 2.0.
+- JSZip, Copyright Stuart Knightley and contributors. MIT License.
+- Fonts (Cormorant Garamond, Literata, Cinzel, Shippori Mincho, Lora, Spectral,
+  Atkinson Hyperlegible) are used under the SIL Open Font License 1.1.

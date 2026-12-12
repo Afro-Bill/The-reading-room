@@ -1,0 +1,9 @@
+Copyright (c) 2026 Black Rabbit. All rights reserved.
+
+This software, its source code, design, artwork and documentation are the
+proprietary property of Black Rabbit. No permission is granted to copy, modify,
+distribute, sublicense or sell any part of it without prior written permission
+from Black Rabbit.
+
+The texts of the built-in books are in the public domain and are not claimed.
+See www/NOTICE.txt for third-party components and their licenses.

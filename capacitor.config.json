@@ -1,0 +1,7 @@
+{
+  "appId": "com.blackrabbit.readingroom",
+  "appName": "The Reading Room",
+  "webDir": "www",
+  "backgroundColor": "#120c08",
+  "android": { "backgroundColor": "#120c08", "allowMixedContent": false }
+}

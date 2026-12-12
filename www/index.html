@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Reading Room</title>
+<meta name="claude:search" content="A free reading app with over 200 full-length classic books, from Sherlock Holmes and Dracula to the Bible, Shakespeare, The Art of War and Meditations, each with painted cover art. A dark, lamp-lit library design with a featured-book carousel, continue reading, recommendations and genre rows. Read with page turning, highlights, a dictionary, read-aloud, sounds, auto-scroll and a focus timer; track streaks, badges and monthly challenges; open your own PDF or EPUB files.">
+<link href="fonts.css" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#120c08;--ink:#f1e4cc;--soft:#b39c7d;--card:#1d140e;--line:#3a2a1c;--acc:#d9a35a;--acc2:#8c2f1f;--onacc:#1a1009;--hall1:#3a2414;--hall2:#22160d;--hall3:#160e08;--hallink:#f1e4cc;--hallsoft:#b39c7d;--board:#5a3a22;--gold:#e2b56a;--tf:'Cormorant Garamond',Georgia,serif;--bf:'Literata',Georgia,serif;--fsBase:16px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fsBase)/1.55 var(--bf);overflow-x:clip;transition:background .3s,color .3s}
+h1,h2,h3,h4{font-family:var(--tf);line-height:1.08;margin:0;font-weight:600}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+[hidden]{display:none!important}
+.btn{background:var(--acc);color:var(--onacc);border:0;border-radius:999px;padding:10px 20px;min-height:44px;font-weight:600;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btn.ghost{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+.btn.sm{min-height:36px;padding:6px 14px;font-size:14px}
+.muted{color:var(--soft)}
+.wrap{max-width:1240px;margin:auto;padding:0 18px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1 1 auto;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:6px 12px}
+.seg button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);font-weight:600}
+input[type=text],input[type=search],input[type=number],input[type=password],textarea,select{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px;width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<style>
+#intro{position:fixed;inset:0;z-index:100;background:radial-gradient(80% 60% at 50% 42%,#24160c 0%,#0a0604 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .6s ease;cursor:pointer}
+#intro.out{opacity:0;pointer-events:none}
+#intro svg{width:min(46vw,220px);height:auto;overflow:visible}
+#intro .moon{transform-origin:100px 92px;animation:moonIn 1.1s cubic-bezier(.2,.7,.2,1) both}
+#intro .rab{animation:rabUp .9s .45s cubic-bezier(.2,.8,.2,1) both}
+#intro .eye{animation:blink .4s 1.5s both}
+#intro .ln{stroke-dasharray:140;animation:draw .7s .9s ease both}
+#intro .wm{font:600 clamp(26px,6vw,40px)/1 'Cinzel',Georgia,serif;color:#e8c27d;letter-spacing:.32em;padding-left:.32em;animation:fadeUp .7s 1s both}
+#intro .pr{font:italic 500 18px 'Cormorant Garamond',Georgia,serif;color:#b39c7d;letter-spacing:.08em;animation:fadeUp .6s 1.5s both}
+#intro .cr{position:absolute;bottom:calc(22px + env(safe-area-inset-bottom));font:12px Georgia,serif;color:#7a6650;animation:fadeUp .6s 1.6s both}
+@keyframes moonIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes rabUp{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+@keyframes draw{from{stroke-dashoffset:140}to{stroke-dashoffset:0}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes blink{0%{opacity:0}100%{opacity:1}}
+</style>
+<div id="intro" role="img" aria-label="Black Rabbit presents The Reading Room. Tap to skip.">
+<svg viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="imoon" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#fff1cf"/><stop offset=".55" stop-color="#f0c879"/><stop offset="1" stop-color="#b9792f"/></radialGradient><radialGradient id="ihalo" cx=".5" cy=".5" r=".5"><stop offset=".6" stop-color="#e2b56a" stop-opacity=".35"/><stop offset="1" stop-color="#e2b56a" stop-opacity="0"/></radialGradient><clipPath id="iclip"><rect x="0" y="0" width="200" height="172"/></clipPath></defs>
+<g class="moon"><circle cx="100" cy="92" r="92" fill="url(#ihalo)"/><circle cx="100" cy="92" r="66" fill="url(#imoon)"/><g fill="#d9a35a" opacity=".35"><circle cx="128" cy="70" r="9"/><circle cx="140" cy="104" r="5"/><circle cx="72" cy="58" r="4"/></g></g>
+<g clip-path="url(#iclip)"><g class="rab"><path fill="#0b0705" d="M58 170 C 52 150 60 128 80 120 C 74 112 72 100 78 92 C 70 70 70 40 80 22 C 90 32 94 60 92 84 C 96 82 100 82 104 84 C 104 56 112 30 124 20 C 130 36 122 68 110 92 C 116 100 116 112 110 120 C 138 122 158 140 156 160 C 166 158 172 164 168 170 Z"/><circle class="eye" cx="96" cy="104" r="2.6" fill="#f0c879"/></g></g>
+<path class="ln" d="M30 172 H170" stroke="#e2b56a" stroke-width="2" stroke-linecap="round"/></svg>
+<div class="wm">BLACK RABBIT</div><div class="pr">presents</div><div class="cr">© 2026 Black Rabbit. All rights reserved.</div>
+</div>
+<script>{const el=document.getElementById('intro');let seen=false;try{seen=sessionStorage.getItem('rr:intro')==='1';sessionStorage.setItem('rr:intro','1')}catch(e){}const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;const go=()=>{el.classList.add('out');setTimeout(()=>el.remove(),650)};if(seen){el.remove()}else{el.addEventListener('click',go);setTimeout(go,reduce?900:2900)}}</script>
+
+<style>
+.side{position:fixed;left:0;top:0;bottom:0;width:250px;background:linear-gradient(180deg,var(--hall2),var(--hall3));border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:12;overflow-y:auto;overflow-x:hidden}
+.logo{display:flex;flex-direction:column;align-items:center;padding:26px 16px 18px;color:var(--gold);text-decoration:none;border-bottom:1px solid var(--line);margin:0 18px}
+.logo svg{width:76px;height:auto}
+.logo b{font:600 30px/1 var(--tf);margin-top:6px;color:var(--gold)}
+.logo small{color:var(--hallsoft);font-size:13px;margin-top:4px}
+.snav{display:flex;flex-direction:column;gap:4px;padding:16px 12px}
+.snav a{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:12px;color:var(--hallink);text-decoration:none;font:500 20px var(--tf);opacity:.85;position:relative}
+.snav a svg{width:24px;height:24px;color:var(--gold)}
+.snav a:hover{background:rgba(255,255,255,.04);opacity:1}
+.snav a[aria-current=page]{opacity:1;background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 38%,transparent),color-mix(in srgb,var(--acc) 12%,transparent));color:#fff}
+.snav a[aria-current=page]::before{content:"";position:absolute;left:-12px;top:8px;bottom:8px;width:4px;border-radius:0 4px 4px 0;background:var(--acc)}
+.sidequote{margin:6px 22px 0;padding-top:16px;border-top:1px solid var(--line);font:italic 500 18px/1.3 var(--tf);color:var(--hallink);text-align:center}
+.sidequote small{display:block;font:13px var(--bf);font-style:normal;color:var(--hallsoft);margin-top:6px}
+.lampart{margin-top:auto;height:230px;flex:none}
+.lampart svg{width:100%;height:100%;display:block}
+.mtop{display:none}
+.kidsbadge{background:var(--gold);color:#1b120b;font-size:12px;font-weight:700;border-radius:20px;padding:2px 10px}
+.bnav{display:none}
+.shell{margin-left:250px;min-height:100vh}
+@media(max-width:999px){
+ .side{display:none}.shell{margin-left:0}
+ .mtop{display:flex;align-items:center;gap:10px;padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top));background:var(--hall3);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:12}
+ .mtop svg.lg{width:38px;height:auto;color:var(--gold)}
+ .mtop b{font:600 24px var(--tf);color:var(--gold);flex:1}
+ .bnav{display:flex;position:fixed;left:0;right:0;bottom:0;background:var(--hall3);border-top:1px solid var(--line);justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:15}
+ .bnav a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;color:var(--hallsoft);text-decoration:none;padding:4px 6px;min-width:58px}
+ .bnav a svg{width:24px;height:24px}
+ .bnav a[aria-current=page]{color:var(--gold)}
+ body{padding-bottom:74px}
+}
+</style>
+<aside class="side" id="side">
+ <a class="logo" href="#home" aria-label="The Reading Room home"><svg viewBox="0 0 100 56" fill="currentColor" aria-hidden="true"><path d="M50 14C40 4 22 2 4 6v42c18-4 34-2 46 8 12-10 28-12 46-8V6C78 2 60 4 50 14z" opacity=".95"/><path d="M50 16v38" stroke="#160e08" stroke-width="2.5"/><path d="M9 12c14-3 28-1 38 7M9 20c14-3 28-1 38 7M9 28c14-3 28-1 38 7M91 12c-14-3-28-1-38 7M91 20c-14-3-28-1-38 7M91 28c-14-3-28-1-38 7" stroke="#160e08" stroke-width="1.4" fill="none" opacity=".55"/></svg><b>The Reading Room</b><small>Every page, free.</small><span class="kidsbadge" id="kidsbadge" hidden style="margin-top:8px">Kids mode</span></a>
+ <nav class="snav" id="snav"></nav>
+ <div class="sidequote" id="sidequote"></div>
+ <div class="lampart" aria-hidden="true"><svg viewBox="0 0 250 230" preserveAspectRatio="xMidYMax slice"><defs><radialGradient id="lg" cx=".62" cy=".5" r=".55"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".55"/><stop offset=".5" stop-color="#d9893a" stop-opacity=".18"/><stop offset="1" stop-color="#160e08" stop-opacity="0"/></radialGradient><linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2a8"/><stop offset="1" stop-color="#e0a050"/></linearGradient></defs>
+  <g opacity=".55"><rect x="0" y="20" width="250" height="4" fill="#3a2414"/><rect x="0" y="84" width="250" height="4" fill="#3a2414"/>
+  <g fill="#2a1a10"><rect x="6" y="34" width="9" height="50"/><rect x="16" y="40" width="7" height="44"/><rect x="24" y="30" width="10" height="54" fill="#3a1c12"/><rect x="35" y="38" width="8" height="46"/><rect x="44" y="32" width="11" height="52" fill="#30200f"/><rect x="56" y="42" width="7" height="42"/><rect x="64" y="36" width="9" height="48" fill="#3a1c12"/><rect x="74" y="44" width="16" height="40" transform="rotate(-14 82 84)"/><rect x="150" y="34" width="9" height="50"/><rect x="160" y="40" width="7" height="44" fill="#3a1c12"/><rect x="168" y="30" width="10" height="54"/><rect x="179" y="38" width="8" height="46" fill="#30200f"/><rect x="188" y="32" width="11" height="52"/><rect x="200" y="42" width="7" height="42" fill="#3a1c12"/><rect x="208" y="36" width="9" height="48"/><rect x="218" y="30" width="12" height="54" fill="#30200f"/><rect x="231" y="40" width="8" height="44"/></g></g>
+  <rect width="250" height="230" fill="url(#lg)"/>
+  <rect x="0" y="182" width="250" height="10" fill="#4a2c18"/><rect x="0" y="192" width="250" height="40" fill="#2a180d"/><rect x="20" y="192" width="10" height="40" fill="#1e1109"/><rect x="220" y="192" width="10" height="40" fill="#1e1109"/>
+  <g><rect x="30" y="160" width="74" height="10" rx="1" fill="#6a2a1a"/><rect x="34" y="170" width="66" height="12" rx="1" fill="#3a2a4a"/><rect x="26" y="150" width="70" height="10" rx="1" fill="#2a4a3a"/><path d="M40 150h52M38 162h60" stroke="#e2b56a" stroke-width="1" opacity=".7"/></g>
+  <path d="M150 182h36l-4-6h-28z" fill="#3a2414"/><rect x="166" y="120" width="4" height="58" fill="#8a6a3a"/><path d="M168 122 q-10 -6 -18 -16" stroke="#8a6a3a" stroke-width="3" fill="none"/>
+  <path d="M128 112 l12 -34 h40 l12 34z" fill="url(#sh)"/><path d="M128 112h64" stroke="#7a4a1a" stroke-width="2"/><ellipse cx="160" cy="114" rx="30" ry="4" fill="#fff1c8" opacity=".8"/>
+  <path d="M104 172 h38 l2 -6 h-42z" fill="#e8d6b0" opacity=".9"/><path d="M118 168 l24 -22" stroke="#d9c9a5" stroke-width="1.5"/>
+ </svg></div>
+</aside>
+<header class="mtop"><svg class="lg" viewBox="0 0 100 56" fill="currentColor" aria-hidden="true"><path d="M50 14C40 4 22 2 4 6v42c18-4 34-2 46 8 12-10 28-12 46-8V6C78 2 60 4 50 14z"/><path d="M50 16v38" stroke="#160e08" stroke-width="3"/></svg><b>The Reading Room</b><span class="kidsbadge" id="kidsbadge2" hidden>Kids</span><a href="#settings" class="ib" aria-label="Settings" style="color:var(--gold)"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></a></header>
+<nav class="bnav" id="bnav"></nav>
+
+<div class="shell">
+<style>
+main{padding:22px 0 60px}
+.topsearch{display:flex;gap:12px;align-items:center;margin-bottom:22px}
+.search{flex:1 1 260px;display:flex;align-items:center;gap:8px;background:color-mix(in srgb,var(--card) 70%,transparent);border:1px solid var(--line);border-radius:999px;padding:0 18px;color:var(--soft)}
+.search input{border:0;background:none;outline:0;padding:13px 4px;color:var(--ink)}
+.search svg{color:var(--soft);flex:none}
+/* featured */
+.feat{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.ftrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.ftrack::-webkit-scrollbar{display:none}
+.fslide{flex:0 0 100%;min-width:0;scroll-snap-align:start;position:relative;min-height:340px;display:flex;align-items:center}
+.fslide .art{position:absolute;inset:0}
+.fslide .art svg{width:100%;height:100%;display:block}
+.fslide::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,8,4,.94) 0%,rgba(14,8,4,.82) 34%,rgba(14,8,4,.15) 72%,rgba(14,8,4,0) 100%)}
+.fbody{position:relative;z-index:1;padding:34px 36px;max-width:min(520px,62%)}
+.fbody .lbl{color:var(--acc);font-size:14px;font-weight:600}
+.fbody h2{font-size:clamp(38px,6vw,64px);color:#f6e6c8;margin-top:8px}
+.fbody .by{font:500 22px var(--tf);color:#f1e4cc;margin-top:6px}
+.fbody p{color:#d6c3a3;margin:14px 0 22px;max-width:36ch}
+.fdots{position:absolute;bottom:14px;left:36px;display:flex;gap:8px;z-index:2}
+.fdots button{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.3)}
+.fdots button[aria-current=true]{background:var(--acc);width:22px;border-radius:5px}
+@media(max-width:700px){#surpriseBtn2 span{display:none}#surpriseBtn2{padding:10px 14px}.fslide{min-height:400px;align-items:flex-end}.fslide::after{background:linear-gradient(0deg,rgba(14,8,4,.96) 0%,rgba(14,8,4,.75) 45%,rgba(14,8,4,0) 80%)}.fbody{max-width:none;padding:24px 22px 40px}.fdots{left:22px}}
+/* rows */
+.rowhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:34px 0 14px}
+.rowhead h3{font-size:clamp(28px,4vw,36px);color:var(--head)}
+.rowhead a{color:var(--acc);text-decoration:none;font:500 17px var(--tf);white-space:nowrap}
+.row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 2px 14px;scrollbar-width:thin}
+.row .book{flex:0 0 clamp(128px,17vw,170px);scroll-snap-align:start}
+.contcard{display:flex;gap:18px;align-items:center;background:linear-gradient(135deg,color-mix(in srgb,var(--card) 92%,var(--acc)),var(--card));border:1px solid var(--line);border-radius:18px;padding:16px;cursor:pointer;text-align:left;width:100%;color:inherit}
+.contcard .cv{flex:0 0 96px}
+.contcard h4{font-size:clamp(22px,3vw,28px);color:var(--head)}
+.contcard .by{font:500 18px var(--tf);color:var(--soft)}
+.contcard .meta2{margin-top:12px;font-size:15px}
+.contcard .bar2{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:8px;max-width:360px}.contcard .bar2 span{display:block;height:100%;background:linear-gradient(90deg,var(--acc),#f3c77c);border-radius:3px}
+.play{flex:none;width:56px;height:56px;border-radius:50%;border:1.5px solid var(--acc);display:grid;place-items:center;color:var(--ink);margin-left:auto}
+.homequote{margin-top:26px;padding:22px 24px;border-radius:18px;border:1px solid var(--line);background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--acc) 16%,var(--card)),var(--card));position:relative;overflow:hidden}
+.homequote::before{content:"“";position:absolute;right:14px;top:-26px;font:700 150px/1 var(--tf);color:var(--acc);opacity:.18}
+.homequote .ql{color:var(--acc);font-size:14px;font-weight:600}
+.homequote .qt{font:italic 500 clamp(22px,3.2vw,30px)/1.3 var(--tf);color:var(--head);margin-top:6px;max-width:40ch}
+.homequote .qs{color:var(--soft);font-size:14px;margin-top:10px}
+.qlink{background:none;border:0;padding:0;color:var(--acc);text-decoration:underline;text-underline-offset:3px;font:inherit;cursor:pointer}
+@media(min-width:1000px){.homequote{display:none}}
+.chal{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--card);text-decoration:none;color:inherit}
+/* covers */
+.book{border:0;background:none;padding:0;text-align:left;color:inherit}
+.cover{position:relative;aspect-ratio:2/3;border-radius:4px 9px 9px 4px;overflow:hidden;box-shadow:0 12px 26px rgba(0,0,0,.5);border:1px solid color-mix(in srgb,var(--gold) 30%,transparent);transition:transform .25s,box-shadow .25s;container-type:inline-size;background:var(--cbg,#2a1a10)}
+.cover .art{position:absolute;inset:0}.cover .art svg{width:100%;height:100%;display:block}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.6),transparent 38%,transparent 62%,rgba(0,0,0,.72)),linear-gradient(90deg,rgba(0,0,0,.35),transparent 7%,rgba(255,255,255,.06) 8%,transparent 11%)}
+.cover .t{position:absolute;top:9%;left:8%;right:8%;text-align:center;color:#f6dfae;font:600 13.5cqw/1.02 var(--tf);z-index:1;text-shadow:0 2px 10px rgba(0,0,0,.9)}
+.cover .a{position:absolute;bottom:6.5%;left:6%;right:6%;text-align:center;color:#ecd3a0;font:500 6.6cqw/1.15 var(--bf);letter-spacing:.06em;z-index:1;text-transform:uppercase;text-shadow:0 1px 6px rgba(0,0,0,.9)}
+.cover.file{background:linear-gradient(160deg,#3a3a40,#1c1c22)}.cover.file .ficon{position:absolute;inset:30% 30% auto;color:#cfc6b8;z-index:1}.cover.file .ficon svg{width:100%}
+.book:hover .cover,.book:focus-visible .cover{transform:translateY(-6px);box-shadow:0 18px 34px rgba(0,0,0,.6),0 0 0 1px var(--acc)}
+.book .meta{font-size:13px;color:var(--soft);margin-top:8px}
+.book .bt{font:600 17px/1.15 var(--tf);color:var(--ink);margin-top:8px;display:block}
+.pct{height:3px;background:var(--line);margin-top:6px;border-radius:2px;overflow:hidden}.pct span{display:block;height:100%;background:var(--acc)}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:20px;padding:1px 8px;margin-top:6px;color:var(--soft)}
+/* library */
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tools select{width:auto;border-radius:999px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:8px 16px;min-height:40px;font-size:14px;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--onacc);font-weight:600}
+.grid{margin-top:20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:26px 18px}
+.empty{color:var(--soft);padding:30px 0}
+.sec{margin-top:34px}
+.sec h3{font-size:30px;margin-bottom:4px}
+.pagehead{font-size:clamp(38px,6vw,54px);color:var(--head)}
+.foot{border-top:1px solid var(--line);padding:18px;text-align:center;font-size:13px;color:var(--soft)}
+</style>
+<main>
+ <section class="view wrap" id="v-home">
+  <div class="topsearch"><label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="hq" type="search" placeholder="Search books…" autocomplete="off" aria-label="Search books"></label><button class="btn ghost" id="surpriseBtn2" aria-label="Surprise me">✦ <span>Surprise me</span></button></div>
+  <div class="feat" id="feat"><div class="ftrack" id="ftrack"></div><div class="fdots" id="fdots"></div></div>
+  <div id="homeRows"></div>
+ </section>
+ <section class="view wrap" id="v-library" hidden>
+  <h2 class="pagehead">Library</h2>
+  <p class="muted" id="libsub" style="margin:6px 0 18px"></p>
+  <div class="tools">
+   <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search title or author" autocomplete="off" aria-label="Search books"></label>
+   <select id="sort" aria-label="Sort books"><option value="pop">Popular first</option><option value="az">Title A–Z</option><option value="author">Author</option><option value="short">Shortest first</option><option value="long">Longest first</option><option value="old">Oldest first</option></select>
+   <button class="btn" id="surpriseBtn">✦ Surprise me</button>
+   <button class="btn ghost" id="importBtn">+ Open your own file</button>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="grid"></div>
+ </section>
+ <section class="view wrap" id="v-shelf" hidden></section>
+ <section class="view wrap" id="v-words" hidden></section>
+ <section class="view wrap" id="v-stats" hidden></section>
+ <section class="view wrap" id="v-settings" hidden></section>
+</main>
+<footer class="foot">© 2026 Black Rabbit. All rights reserved. The built-in books are in the public domain; the app, design and cover art belong to Black Rabbit. Your progress, notes and files stay on this device.</footer>
+</div>
+<input type="file" id="fileIn" accept=".pdf,.epub,.txt,application/pdf,application/epub+zip,text/plain" hidden>
+
+<style>
+.veil{position:fixed;inset:0;background:rgba(10,6,3,.6);display:none;align-items:flex-end;justify-content:center;z-index:40}
+.veil.on{display:flex}
+.sheet{background:var(--card);color:var(--ink);width:min(720px,100%);max-height:90vh;overflow:auto;border-radius:16px 16px 0 0;padding:22px;border-top:3px solid var(--acc)}
+@media(min-width:720px){.veil{align-items:center}.sheet{border-radius:14px}}
+.sh{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px}
+.sh h3{font-size:30px}
+.sh .by{font:italic 500 19px var(--tf);color:var(--soft);margin-top:4px}
+.facts{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--soft);margin:12px 0}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.sheet h4{font-size:24px;margin-bottom:10px}
+.sheet .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#1b120b;color:#eadfc8;padding:10px 16px;border-radius:20px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:60;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+</style>
+<div class="veil" id="veil"><div class="sheet" role="dialog" aria-modal="true" id="sheet"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<style>
+.reader{position:fixed;inset:0;z-index:30;display:none;flex-direction:column;--pbg:#f3ead7;--pink:#2a1f16;--psoft:#7a6a55;--pacc:#b8893a;background:var(--pbg)}
+.reader.on{display:flex}
+.rbar{display:flex;align-items:center;gap:2px;background:var(--hall3);color:var(--hallink);padding:4px 6px;border-bottom:2px solid var(--acc)}
+.rbar .ttl{flex:1;font:600 18px var(--tf);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px}
+.ib{background:none;border:0;min-width:42px;min-height:44px;border-radius:8px;font-size:15px;display:grid;place-items:center;color:inherit}
+.ib svg{width:21px;height:21px}
+.ib:hover{background:rgba(127,127,127,.15)}
+.ib[aria-pressed=true]{color:var(--gold)}
+.page{flex:1;position:relative;overflow:hidden;background:var(--pbg);color:var(--pink)}
+.page.scroll{overflow-y:auto;-webkit-overflow-scrolling:touch}
+.text{font-family:var(--rf);font-size:var(--fs,19px);line-height:var(--lh,1.7);hyphens:auto;-webkit-hyphens:auto}
+.page.scroll .text{max-width:var(--mw,40em);margin:auto;padding:26px var(--mx,22px) 80px}
+.dim,.warm{position:absolute;inset:0;pointer-events:none;z-index:3;opacity:0;transition:opacity .2s}.dim{background:#000}.warm{background:#ff9a3c;mix-blend-mode:multiply}
+.page.paged .text{height:100%;padding:26px 0;column-fill:auto;overflow:hidden}
+.text p{margin:0 0 1em}
+.text p.v{white-space:pre-line;font-style:italic;padding-left:1.2em}
+.text h2{font-family:var(--tf);font-size:1.55em;text-align:center;margin:1.6em 0 1em;break-after:avoid;color:var(--pink)}
+.text h2::after{content:"❦";display:block;font-size:.6em;color:var(--pacc);margin-top:.4em}
+.text .hd{text-align:center;font-variant:small-caps;letter-spacing:.04em;color:var(--psoft);break-after:avoid}
+.text mark{color:inherit;border-radius:2px;padding:0 1px;cursor:pointer}
+.text mark.y{background:rgba(240,200,60,.45)}.text mark.g{background:rgba(110,190,110,.4)}.text mark.b{background:rgba(100,160,230,.4)}.text mark.p{background:rgba(230,120,160,.4)}
+.text mark.n{box-shadow:inset 0 -2px 0 var(--pacc)}
+.text .speak{background:color-mix(in srgb,var(--pacc) 18%,transparent);border-radius:4px}
+.text .flash{animation:fl 1.6s}
+@keyframes fl{0%,40%{background:color-mix(in srgb,var(--pacc) 40%,transparent)}100%{background:transparent}}
+.loading{padding:60px 20px;text-align:center;color:var(--psoft)}
+.rfoot{background:var(--pbg);color:var(--psoft);border-top:1px solid color-mix(in srgb,var(--psoft) 30%,transparent);padding:6px 16px calc(8px + env(safe-area-inset-bottom));font-size:13px}
+.rfoot .row{display:flex;justify-content:space-between;gap:10px}
+.rfoot .ch{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rfoot input{width:100%;accent-color:var(--pacc);margin:2px 0 0;height:26px;-webkit-appearance:none;appearance:none;background:transparent}
+.rfoot input::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:color-mix(in srgb,var(--psoft) 35%,transparent)}
+.rfoot input::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--pacc);margin-top:-7px}
+.rfoot input::-moz-range-track{height:4px;border-radius:2px;background:color-mix(in srgb,var(--psoft) 35%,transparent)}
+.rfoot input::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:var(--pacc)}
+.drawer{position:absolute;top:0;bottom:0;right:0;width:min(400px,94vw);background:var(--card);color:var(--ink);box-shadow:-10px 0 30px rgba(0,0,0,.35);transform:translateX(105%);visibility:hidden;transition:transform .25s,visibility .25s;display:flex;flex-direction:column;z-index:5}
+.drawer.on{transform:none;visibility:visible}
+.dhead{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid var(--line)}
+.dtabs{display:flex;gap:4px;flex:1;overflow-x:auto}
+.dtabs button{flex:none;border:0;background:none;padding:8px 10px;border-radius:8px;min-height:40px;font-size:14px}
+.dtabs button[aria-pressed=true]{background:color-mix(in srgb,var(--acc) 22%,transparent);font-weight:600}
+.dlist{overflow:auto;flex:1}
+.dlist .it{display:block;width:100%;text-align:left;background:none;border:0;padding:12px 18px;font-size:15px;border-bottom:1px solid var(--line)}
+.dlist .it[aria-current=true]{color:var(--acc2);font-weight:600;background:color-mix(in srgb,var(--acc) 14%,transparent)}
+.dlist small{display:block;color:var(--soft);font-size:13px}
+.dpad{padding:16px;display:grid;gap:16px}
+.dpad label.l{font-size:13px;color:var(--soft);display:block;margin-bottom:6px}
+.sel-bar{position:absolute;z-index:6;background:#1b120b;color:#eadfc8;border-radius:12px;padding:4px;display:flex;flex-wrap:wrap;gap:2px;box-shadow:0 8px 24px rgba(0,0,0,.4);max-width:94vw}
+.sel-bar button{background:none;border:0;color:inherit;min-height:40px;padding:4px 10px;border-radius:8px;font-size:14px;display:flex;align-items:center;gap:4px}
+.sel-bar button:hover{background:rgba(255,255,255,.1)}
+.sel-bar .dot{width:16px;height:16px;border-radius:50%;display:inline-block}
+.defbox{position:absolute;z-index:7;left:12px;right:12px;bottom:84px;max-width:520px;margin:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:12px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.35);max-height:45vh;overflow:auto}
+.defbox h4{font-size:26px}
+.defbox ol{margin:8px 0;padding-left:1.3em}
+.defbox li{margin:4px 0}
+.defbox li i{color:var(--soft);font-style:normal;font-size:13px;margin-right:4px}
+.playbar{position:absolute;left:0;right:0;bottom:0;z-index:4;background:var(--hall3);color:var(--hallink);display:flex;align-items:center;gap:6px;padding:6px 10px;border-top:2px solid var(--acc);flex-wrap:wrap}
+.playbar span{flex:1;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.page.scroll .text.pdfmode{max-width:none;padding:0}
+.pdfpages{padding:12px 0 80px;display:grid;justify-items:center;gap:12px}
+.pdfpages .pg{background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25);position:relative}
+.pdfpages canvas{display:block;width:100%;height:auto}
+.pdfpages.inv canvas{filter:invert(1) hue-rotate(180deg) brightness(.9)}
+.pdfpages .pn{position:absolute;bottom:-20px;right:0;font-size:12px;color:var(--psoft)}
+.autobar{top:52px;bottom:auto;border-top:0;border-bottom:2px solid var(--acc)}
+.page.spread::after{content:'';position:absolute;top:26px;bottom:26px;left:50%;width:1px;background:color-mix(in srgb,var(--psoft) 30%,transparent);pointer-events:none}
+.tapzone{position:absolute;top:0;bottom:0;width:22%;z-index:2}
+.tapzone.l{left:0}.tapzone.r{right:0}
+</style>
+<div class="reader" id="reader">
+ <div class="rbar">
+  <button class="ib" id="rback" aria-label="Back to library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <div class="ttl" id="rttl"></div>
+  <button class="ib" id="rspeak" aria-label="Read aloud"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></button>
+  <button class="ib" id="rsound" aria-label="Background sounds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14c2-6 4 6 6 0s4 6 6 0 3 3 4 2"/></svg></button>
+  <button class="ib" id="rmark" aria-label="Bookmark this spot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>
+  <button class="ib" id="rdisp" aria-label="Display: page colour, brightness, text"><span style="font:600 19px var(--tf)">Aa</span></button>
+  <button class="ib" id="rmenu" aria-label="Chapters, search, notes and settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+ </div>
+ <div class="page" id="page"><div class="tapzone l" id="tzl"></div><div class="tapzone r" id="tzr"></div><div class="text" id="text"></div></div>
+ <div class="rfoot" id="rfoot"><div class="row"><span class="ch" id="rch"></span><span id="rfocus" style="color:var(--pacc);font-weight:600"></span><span id="rleft"></span><span id="rpct">0%</span></div><input type="range" id="rslide" min="0" max="1000" value="0" aria-label="Position in book"></div>
+ <div class="dim" id="dim"></div><div class="warm" id="warm"></div>
+ <div class="sel-bar" id="selbar" hidden></div>
+ <div class="defbox" id="defbox" hidden></div>
+ <div class="playbar" id="playbar" hidden></div>
+ <div class="playbar autobar" id="autobar" hidden></div>
+ <aside class="drawer" id="drawer">
+  <div class="dhead"><div class="dtabs" id="dtabs"></div><button class="ib" id="dclose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="dlist" id="dlist"></div>
+ </aside>
+</div>
+
+<script src="lib/jszip.min.js" defer></script>
+<script src="art.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>

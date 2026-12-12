@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<defs>
+<radialGradient id="moon" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#fff1cf"/><stop offset=".55" stop-color="#f0c879"/><stop offset="1" stop-color="#b9792f"/></radialGradient>
+<radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset=".6" stop-color="#e2b56a" stop-opacity=".35"/><stop offset="1" stop-color="#e2b56a" stop-opacity="0"/></radialGradient>
+</defs>
+<circle cx="100" cy="92" r="92" fill="url(#halo)"/>
+<circle cx="100" cy="92" r="66" fill="url(#moon)"/>
+<g fill="#d9a35a" opacity=".35"><circle cx="128" cy="70" r="9"/><circle cx="140" cy="104" r="5"/><circle cx="72" cy="58" r="4"/></g>
+<g fill="#0b0705">
+<path d="M58 170 C 52 150 60 128 80 120 C 74 112 72 100 78 92 C 70 70 70 40 80 22 C 90 32 94 60 92 84 C 96 82 100 82 104 84 C 104 56 112 30 124 20 C 130 36 122 68 110 92 C 116 100 116 112 110 120 C 138 122 158 140 156 160 C 166 158 172 164 168 170 Z"/>
+</g>
+<circle cx="96" cy="104" r="2.6" fill="#f0c879"/>
+<path d="M30 172 H170" stroke="#e2b56a" stroke-width="2" stroke-linecap="round"/>
+</svg>
