@@ -1,0 +1,19 @@
+{
+  "name": "signal-room",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Membership manager for paid Telegram signal rooms, by Black Rabbit",
+  "license": "UNLICENSED",
+  "author": "Black Rabbit",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --test-scheduled",
+    "db:local": "wrangler d1 migrations apply signal_room --local",
+    "db:remote": "wrangler d1 migrations apply signal_room --remote",
+    "deploy": "wrangler d1 migrations apply signal_room --remote && wrangler deploy",
+    "test": "node test/e2e.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

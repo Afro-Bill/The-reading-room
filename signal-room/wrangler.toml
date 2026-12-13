@@ -1,0 +1,35 @@
+name = "signal-room"
+main = "src/index.js"
+compatibility_date = "2025-09-01"
+
+# The dashboard (installable web app) and the admin screen are served from ./public.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*", "/telegram", "/health"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "signal_room"
+# Replace with the id printed by `npx wrangler d1 create signal_room`.
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+[triggers]
+# "0 * * * *"  hourly: removals for live rooms, expiry warnings, fee reminders, daily "I'm alive".
+# "* * * * *"  every minute: only rooms in test mode (the 2-minute-month demo). Costs one tiny query when none are.
+crons = ["0 * * * *", "* * * * *"]
+
+[vars]
+# Most removals per run across all rooms. Each removal is 2 Telegram calls; the free plan allows 50 per run.
+MAX_REMOVALS_PER_RUN = "15"
+# UTC hour for the daily "I'm alive" message and fee reminders.
+DAILY_HOUR_UTC = "7"
+BRAND = "Signal Room"
+
+# Secrets (set with `npx wrangler secret put NAME`, never put them in this file):
+#   BOT_TOKEN       token from @BotFather
+#   WEBHOOK_SECRET  random string; Telegram sends it back so we know updates are real
+#   SESSION_SECRET  random string used to sign dashboard sign-ins
+#   ADMIN_KEY       long random string for the Black Rabbit admin screen
+#   OPS_CHAT_ID     your own Telegram ID (or a private group) for alerts and the daily heartbeat
